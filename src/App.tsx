@@ -292,7 +292,7 @@ export default function App() {
           <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="font-mono text-xs tracking-wider text-[#60A5FA]">
-                // WHITE-LABEL DEV
+                WHITE-LABEL DEV
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#F9FAFB] sm:text-3xl">
                 Recent Builds
@@ -440,7 +440,7 @@ export default function App() {
         <section id="how-it-works" className="scroll-mt-20 pb-16 sm:pb-24">
           <div className="mb-8">
             <p className="font-mono text-xs tracking-wider text-[#60A5FA]">
-              // WORKFLOW
+               WORKFLOW
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#F9FAFB] sm:text-3xl">
               How White-Label Works
@@ -472,7 +472,7 @@ export default function App() {
           <div className="rounded-2xl border border-[#1F2937] bg-[#111827] p-6 sm:p-10">
             <div className="max-w-2xl">
               <p className="font-mono text-xs tracking-wider text-[#60A5FA]">
-                // CONTACT
+                 CONTACT
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#F9FAFB] sm:text-3xl">
                 Need overflow dev help?
