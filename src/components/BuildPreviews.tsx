@@ -44,11 +44,11 @@ export function KhataPreview() {
 
 export function BakeryPosPreview() {
   return (
-    <div className="h-52 w-full overflow-hidden rounded-xl border border-[#1F2937] bg-[#0B0F17]">
+    <div className="flex h-52 w-full items-center justify-center overflow-hidden rounded-xl border border-[#1F2937] bg-[#0B0F17] p-1.5">
       <img
         src="/posbilling.png"
         alt="POS Billing interface preview"
-        className="h-full w-full object-cover object-top"
+        className="h-full w-full rounded-lg object-contain"
       />
     </div>
   );
