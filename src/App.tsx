@@ -24,7 +24,7 @@ const SITE_CONFIG = {
   email: 'faizanyasir091@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/faizan-yasir-107521398/',
   githubUrl: 'https://github.com/Faizan895-crypto',
-  whatsappNumber: '923354828804',
+  whatsappNumber: '',
   whatsappPrefill: 'Hi Faizan, I have a short brief for a paid white-label test task.',
   demos: {
     khataApp: '', // Paste your 40s Customer Ledger demo video URL here
@@ -383,6 +383,9 @@ export default function App() {
                 <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
                   Tools I use day-to-day for mobile apps, cloud sync, and web builds.
                 </p>
+                <p className="mt-6 rounded-lg border border-[#1F2937] bg-[#0B0F17] px-3.5 py-2.5 text-xs text-[#9CA3AF]">
+  <span className="font-medium text-[#E5E7EB]">Typical delivery:</span> 3 to 7 days for small builds.
+</p>
 
                 <div className="mt-6 flex flex-wrap gap-2.5">
                   {CORE_STACK.map((tech) => (
@@ -421,9 +424,9 @@ export default function App() {
 
               <div className="mt-6 flex flex-col items-start gap-4 border-t border-[#1F2937] pt-5">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[#9CA3AF]">
-                  <span>Android</span>
+                  <span>Javascript</span>
                   <span aria-hidden="true" className="text-[#374151]">·</span>
-                  <span>Firebase</span>
+                  <span>SQLite</span>
                   <span aria-hidden="true" className="text-[#374151]">·</span>
                   <span>POS</span>
                 </div>
@@ -508,6 +511,9 @@ export default function App() {
               </li>
             ))}
           </ol>
+          <p className="mt-6 text-sm text-[#9CA3AF]">
+  <span className="font-medium text-[#F9FAFB]">What you get:</span> Working build, clean source code, a short README, and 7 days of free bug fixes after delivery.
+</p>
         </section>
 
         {/* 5. About Section */}
