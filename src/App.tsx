@@ -514,7 +514,7 @@ export default function App() {
         <section id="about" className="scroll-mt-20 pb-16 sm:pb-24">
           <div className="flex flex-col items-start gap-6 rounded-2xl border border-[#1F2937] bg-[#111827] p-6 sm:flex-row sm:items-center sm:p-8">
             <img
-              src="/profile.jpg"
+              src="/public/me.jpeg"
               alt="Faizan Yasir"
               className="h-20 w-20 shrink-0 rounded-xl border border-[#2B374B] object-cover object-top"
             />
