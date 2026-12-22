@@ -298,9 +298,6 @@ export default function App() {
                 Recent Builds
               </h2>
             </div>
-            <p className="font-mono text-xs text-[#9CA3AF]">
-              STATUS: AVAILABLE
-            </p>
           </div>
 
           <div className="grid grid-cols-1 gap-5 py-2 lg:grid-cols-3">
@@ -312,7 +309,7 @@ export default function App() {
                 </div>
 
                 <h3 className="text-xl font-semibold tracking-tight text-[#F9FAFB]">
-                  Customer Ledger (Khata) App
+                  Customer Ledger App
                 </h3>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#9CA3AF] sm:text-[15px]">
                   Android app with offline-first local storage and real-time Firebase cloud sync.
@@ -330,7 +327,7 @@ export default function App() {
 
                 {renderDemoAction(
                   'Watch 40s Demo',
-                  'Customer Ledger (Khata) App',
+                  'Customer Ledger App',
                   'Android app with offline-first local storage and real-time Firebase cloud sync.',
                   SITE_CONFIG.demos.khataApp,
                   false
@@ -341,7 +338,7 @@ export default function App() {
             {/* Card 2: Core Stack — spans 1 column */}
             <article className="relative flex flex-col justify-between rounded-2xl border border-[#1F2937] bg-[#111827] p-6 transition-all duration-300 ease-out hover:z-10 hover:-translate-y-1.5 hover:scale-[1.015] hover:border-[#60A5FA]/60 hover:shadow-[0_14px_35px_-10px_rgba(96,165,250,0.22)]">
               <div>
-                <p className="font-mono text-xs tracking-wider text-[#6B7280]"> //TECH STACK</p>
+                <p className="font-mono text-xs tracking-wider text-[#6B7280]">TECH STACK</p>
                 <h3 className="mt-2 text-xl font-semibold tracking-tight text-[#F9FAFB]">
                   Core Stack
                 </h3>
@@ -374,7 +371,7 @@ export default function App() {
                 </div>
 
                 <h3 className="text-xl font-semibold tracking-tight text-[#F9FAFB]">
-                  Register-Style Bakery POS
+                  POS Billing & Inventory Suite
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
                   Point-of-sale billing app with register-style accounts, fast order entry, and offline/online sync.
@@ -392,7 +389,7 @@ export default function App() {
 
                 {renderDemoAction(
                   'Watch Demo',
-                  'Register-Style Bakery POS',
+                  'POS Billing & Inventory Suite',
                   'Point-of-sale billing app with register-style accounts, fast order entry, and offline/online sync.',
                   SITE_CONFIG.demos.bakeryPos,
                   false
