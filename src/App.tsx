@@ -15,30 +15,21 @@ import {
   WebDashboardPreview,
 } from './components/BuildPreviews';
 
-/**
- * ============================================================================
- * EDITABLE SITE CONFIGURATION — Update links & contact details here anytime.
- * ============================================================================
- * 1. Demo URLs:
- *    - Paste a YouTube, Loom, direct .mp4/.webm, or live website URL.
- *    - Leave empty ("") to open a clean fallback modal asking visitors to
- *      request the private clip by email or LinkedIn.
- * 2. WhatsApp:
- *    - Enter digits only with country code (e.g. "923001234567").
- *    - Leave empty ("") to hide the WhatsApp card cleanly until added.
- */
+// Site configuration — update links, demo URLs, and contact details here.
 const SITE_CONFIG = {
   name: 'Faizan Yasir',
   role: 'Freelance Full Stack Developer',
   location: 'Pakistan',
+  timezone: 'PKT (UTC+5)',
   email: 'faizanyasir091@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/faizan-yasir-107521398/',
-  whatsappNumber: '923354828804', // e.g. "923001234567" (leave empty to hide)
+  githubUrl: 'https://github.com/Faizan895-crypto',
+  whatsappNumber: '923354828804',
   whatsappPrefill: 'Hi Faizan, I have a short brief for a paid white-label test task.',
   demos: {
-    khataApp: '', // Paste your 40s Customer Ledger (Khata) demo video URL here
-    bakeryPos: '', // Paste your Register-Style Bakery POS demo video URL here
-    webDashboards: '', // Paste your Responsive Web Dashboards demo URL here
+    khataApp: '', // Paste your 40s Customer Ledger demo video URL here
+    bakeryPos: '', // Paste your POS Billing demo video URL here
+    webDashboards: '', // Paste your Web Dashboards demo URL here
   },
 } as const;
 
@@ -61,12 +52,14 @@ const WORKFLOW_STEPS = [
   {
     number: '02',
     title: 'Fixed Quote Same Day',
-    description: 'Small test jobs are typically $50–$150 fixed price. 50% upfront, 50% on delivery.',
+    description:
+      'First paid test task is $50–$150 fixed price (50% upfront, 50% on delivery). Larger projects quoted by scope.',
   },
   {
     number: '03',
     title: 'Clean Handoff',
-    description: 'Working build and clean source code delivered after final payment. You keep the client.',
+    description:
+      'Working build and clean source code delivered after final payment. You keep the client.',
   },
 ] as const;
 
@@ -228,6 +221,12 @@ export default function App() {
               How It Works
             </a>
             <a
+              href="#about"
+              className="cursor-pointer whitespace-nowrap shrink-0 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:scale-105 hover:text-[#F9FAFB] active:scale-95"
+            >
+              About
+            </a>
+            <a
               href="#contact"
               className="cursor-pointer whitespace-nowrap shrink-0 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:scale-105 hover:text-[#F9FAFB] active:scale-95"
             >
@@ -235,12 +234,33 @@ export default function App() {
             </a>
           </nav>
 
-          <a
-            href="#contact"
-            className="inline-flex min-h-[40px] cursor-pointer items-center whitespace-nowrap shrink-0 rounded-lg bg-[#60A5FA] px-4 py-2 text-sm font-semibold text-[#0B0F17] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:scale-105 hover:bg-[#93C5FD] hover:shadow-[0_10px_24px_-8px_rgba(96,165,250,0.45)] active:scale-95"
-          >
-            Book a Paid Test Task
-          </a>
+          <div className="flex items-center gap-4">
+            <div className="hidden items-center gap-4 lg:flex">
+              <a
+                href={SITE_CONFIG.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer whitespace-nowrap shrink-0 text-sm font-medium text-[#9CA3AF] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:text-[#F9FAFB]"
+              >
+                GitHub
+              </a>
+              <a
+                href={SITE_CONFIG.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer whitespace-nowrap shrink-0 text-sm font-medium text-[#9CA3AF] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:text-[#F9FAFB]"
+              >
+                LinkedIn
+              </a>
+            </div>
+
+            <a
+              href="#contact"
+              className="inline-flex min-h-[40px] cursor-pointer items-center whitespace-nowrap shrink-0 rounded-lg bg-[#60A5FA] px-4 py-2 text-sm font-semibold text-[#0B0F17] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:scale-105 hover:bg-[#93C5FD] hover:shadow-[0_10px_24px_-8px_rgba(96,165,250,0.45)] active:scale-95"
+            >
+              Book a Paid Test Task
+            </a>
+          </div>
         </div>
       </header>
 
@@ -274,6 +294,21 @@ export default function App() {
               >
                 View Recent Builds
               </a>
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveDemo({
+                    title: 'Customer Ledger App — 40s Walkthrough',
+                    description:
+                      'Offline-first Android ledger with local storage, real-time Firebase sync, and instant cash-in/due tracking.',
+                    url: SITE_CONFIG.demos.khataApp,
+                  })
+                }
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 whitespace-nowrap shrink-0 rounded-lg border border-[#2B374B] bg-[#161F30] px-6 py-2.5 text-sm font-medium text-[#F9FAFB] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:scale-105 hover:border-[#60A5FA]/60 hover:bg-[#1C283D] hover:shadow-[0_10px_24px_-10px_rgba(96,165,250,0.22)] active:scale-95"
+              >
+                <Play className="h-3.5 w-3.5 text-[#60A5FA]" />
+                <span>Watch 40s Demo</span>
+              </button>
               <a
                 href={SITE_CONFIG.linkedinUrl}
                 target="_blank"
@@ -301,18 +336,21 @@ export default function App() {
           </div>
 
           <div className="grid grid-cols-1 gap-5 py-2 lg:grid-cols-3">
-            {/* Card 1: Customer Ledger (Khata) App — spans 2 columns */}
+            {/* Card 1: Customer Ledger App — spans 2 columns */}
             <article className="relative flex flex-col justify-between rounded-2xl border border-[#1F2937] bg-[#111827] p-6 transition-all duration-300 ease-out hover:z-10 hover:-translate-y-1.5 hover:scale-[1.015] hover:border-[#60A5FA]/60 hover:shadow-[0_14px_35px_-10px_rgba(96,165,250,0.22)] lg:col-span-2">
               <div>
                 <div className="mb-5">
                   <KhataPreview />
                 </div>
 
-                <h3 className="text-xl font-semibold tracking-tight text-[#F9FAFB]">
+                <span className="inline-flex rounded-md border border-[#263244] bg-[#0B0F17] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#60A5FA]">
+                  Concept build
+                </span>
+                <h3 className="mt-2.5 text-xl font-semibold tracking-tight text-[#F9FAFB]">
                   Customer Ledger App
                 </h3>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#9CA3AF] sm:text-[15px]">
-                  Android app with offline-first local storage and real-time Firebase cloud sync.
+                  Small shops lose track of paper credit logs → Built an offline-first Android ledger → Local storage, real-time Firebase sync, and instant cash-in/due tracking.
                 </p>
               </div>
 
@@ -328,7 +366,7 @@ export default function App() {
                 {renderDemoAction(
                   'Watch 40s Demo',
                   'Customer Ledger App',
-                  'Android app with offline-first local storage and real-time Firebase cloud sync.',
+                  'Small shops lose track of paper credit logs → Built an offline-first Android ledger → Local storage, real-time Firebase sync, and instant cash-in/due tracking.',
                   SITE_CONFIG.demos.khataApp,
                   false
                 )}
@@ -359,22 +397,25 @@ export default function App() {
               </div>
 
               <div className="mt-8 border-t border-[#1F2937] pt-4 font-mono text-xs text-[#9CA3AF]">
-                Direct developer handoff · No middlemen
+                Built for agencies: your brand, your client, my code stays invisible.
               </div>
             </article>
 
-            {/* Card 3: Register-Style Bakery POS — spans 1 column */}
+            {/* Card 3: POS Billing & Inventory Suite — spans 1 column */}
             <article className="relative flex flex-col justify-between rounded-2xl border border-[#1F2937] bg-[#111827] p-6 transition-all duration-300 ease-out hover:z-10 hover:-translate-y-1.5 hover:scale-[1.015] hover:border-[#60A5FA]/60 hover:shadow-[0_14px_35px_-10px_rgba(96,165,250,0.22)]">
               <div>
                 <div className="mb-5">
                   <BakeryPosPreview />
                 </div>
 
-                <h3 className="text-xl font-semibold tracking-tight text-[#F9FAFB]">
+                <span className="inline-flex rounded-md border border-[#263244] bg-[#0B0F17] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#60A5FA]">
+                  Concept build
+                </span>
+                <h3 className="mt-2.5 text-xl font-semibold tracking-tight text-[#F9FAFB]">
                   POS Billing & Inventory Suite
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
-                  Point-of-sale billing app with register-style accounts, fast order entry, and offline/online sync.
+                  Counters need fast billing without cloud lag → Built a desktop POS and billing workflow → Itemized entry, auto totals, and instant receipt generation.
                 </p>
               </div>
 
@@ -390,7 +431,7 @@ export default function App() {
                 {renderDemoAction(
                   'Watch Demo',
                   'POS Billing & Inventory Suite',
-                  'Point-of-sale billing app with register-style accounts, fast order entry, and offline/online sync.',
+                  'Counters need fast billing without cloud lag → Built a desktop POS and billing workflow → Itemized entry, auto totals, and instant receipt generation.',
                   SITE_CONFIG.demos.bakeryPos,
                   false
                 )}
@@ -404,11 +445,14 @@ export default function App() {
                   <WebDashboardPreview />
                 </div>
 
-                <h3 className="text-xl font-semibold tracking-tight text-[#F9FAFB]">
+                <span className="inline-flex rounded-md border border-[#263244] bg-[#0B0F17] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#60A5FA]">
+                  Concept build
+                </span>
+                <h3 className="mt-2.5 text-xl font-semibold tracking-tight text-[#F9FAFB]">
                   Responsive Web Dashboards & Tools
                 </h3>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#9CA3AF] sm:text-[15px]">
-                  Clean, fast web apps and admin dashboards built for small businesses and agency client work.
+                  Owners need one clean view of daily sales and dues → Built a dark-mode admin dashboard → KPI summaries, live rate panels, and invoice status tracking.
                 </p>
               </div>
 
@@ -424,7 +468,7 @@ export default function App() {
                 {renderDemoAction(
                   'View Demo',
                   'Responsive Web Dashboards & Tools',
-                  'Clean, fast web apps and admin dashboards built for small businesses and agency client work.',
+                  'Owners need one clean view of daily sales and dues → Built a dark-mode admin dashboard → KPI summaries, live rate panels, and invoice status tracking.',
                   SITE_CONFIG.demos.webDashboards,
                   true
                 )}
@@ -435,41 +479,63 @@ export default function App() {
 
         {/* 4. How White-Label Works */}
         <section id="how-it-works" className="scroll-mt-20 pb-16 sm:pb-24">
-          <div className="mb-8">
+          <div className="mb-6">
             <p className="font-mono text-xs tracking-wider text-[#60A5FA]">
-               WORKFLOW
+              WORKFLOW
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#F9FAFB] sm:text-3xl">
               How White-Label Works
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 py-2 md:grid-cols-3">
+          <ol className="divide-y divide-[#1F2937] border-y border-[#1F2937]">
             {WORKFLOW_STEPS.map((step) => (
-              <div
+              <li
                 key={step.number}
-                className="relative rounded-2xl border border-[#1F2937] bg-[#111827] p-6 transition-all duration-300 ease-out hover:z-10 hover:-translate-y-1.5 hover:scale-[1.015] hover:border-[#60A5FA]/60 hover:shadow-[0_14px_35px_-10px_rgba(96,165,250,0.22)]"
+                className="flex flex-col gap-2 py-6 sm:flex-row sm:items-baseline sm:gap-10"
               >
-                <span className="font-mono text-xs font-medium text-[#60A5FA]">
+                <span className="shrink-0 font-mono text-sm font-medium text-[#60A5FA]">
                   Step {step.number}
                 </span>
-                <h3 className="mt-3 text-lg font-semibold tracking-tight text-[#F9FAFB]">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
-                  {step.description}
-                </p>
-              </div>
+                <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-6">
+                  <h3 className="min-w-[200px] text-lg font-semibold tracking-tight text-[#F9FAFB]">
+                    {step.title}
+                  </h3>
+                  <p className="max-w-2xl text-sm leading-relaxed text-[#9CA3AF] sm:text-[15px]">
+                    {step.description}
+                  </p>
+                </div>
+              </li>
             ))}
+          </ol>
+        </section>
+
+        {/* 5. About Section */}
+        <section id="about" className="scroll-mt-20 pb-16 sm:pb-24">
+          <div className="flex flex-col items-start gap-6 rounded-2xl border border-[#1F2937] bg-[#111827] p-6 sm:flex-row sm:items-center sm:p-8">
+            <img
+              src="/profile.jpg"
+              alt="Faizan Yasir"
+              className="h-20 w-20 shrink-0 rounded-xl border border-[#2B374B] object-cover object-top"
+            />
+            <div>
+              <p className="font-mono text-xs tracking-wider text-[#60A5FA]">ABOUT</p>
+              <h2 className="mt-1 text-xl font-semibold tracking-tight text-[#F9FAFB]">
+                {SITE_CONFIG.name}
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#9CA3AF] sm:text-[15px]">
+                Solo full-stack developer working behind the scenes for agencies using Android, Kotlin, Flutter, Firebase, Python, and JavaScript. Based in {SITE_CONFIG.location} ({SITE_CONFIG.timezone}) · Replies within 24 hours.
+              </p>
+            </div>
           </div>
         </section>
 
-        {/* 5. Direct Contact Section */}
+        {/* 6. Direct Contact Section */}
         <section id="contact" className="scroll-mt-20 pb-14">
           <div className="rounded-2xl border border-[#1F2937] bg-[#111827] p-6 sm:p-10">
             <div className="max-w-2xl">
               <p className="font-mono text-xs tracking-wider text-[#60A5FA]">
-                 CONTACT
+                CONTACT
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#F9FAFB] sm:text-3xl">
                 Need overflow dev help?
@@ -547,11 +613,11 @@ export default function App() {
                 </div>
 
                 <div className="border-t border-[#1F2937] pt-3.5 font-mono text-xs text-[#6B7280]">
-                  linkedin.com/in/faizan-yasir-107521398
+                  View Profile
                 </div>
               </a>
 
-              {/* WhatsApp Card — cleanly hidden until whatsappNumber is set in SITE_CONFIG */}
+              {/* WhatsApp Card */}
               {whatsappUrl && (
                 <a
                   href={whatsappUrl}
