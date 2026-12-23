@@ -57,7 +57,7 @@ export function BakeryPosPreview() {
       {/* Centered mobile frame for Stall POS */}
       <div className="relative h-full shrink-0 overflow-hidden rounded-2xl border-2 border-[#2B374B] bg-[#0B0F17] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.65)]">
         <img
-          src="/stallpos.png"
+          src="/stallpos.jpg"
           alt="Stall POS mobile billing interface preview"
           className="h-full w-auto object-cover object-top"
         />
